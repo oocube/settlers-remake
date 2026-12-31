@@ -21,6 +21,8 @@ import java.awt.GraphicsEnvironment;
 import java.awt.HeadlessException;
 import java.awt.KeyboardFocusManager;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
@@ -63,6 +65,7 @@ public class JSettlersFrame extends JFrame {
 	private Timer redrawTimer;
 	private boolean fullScreen = false;
 	private AreaContainer areaContainer;
+	private boolean exiting;
 
 	JSettlersFrame() throws HeadlessException {
 		setTitle("JSettlers - Version: " + CommitInfo.COMMIT_HASH_SHORT);
@@ -73,7 +76,13 @@ public class JSettlersFrame extends JFrame {
 		mainPanel = new MainMenuPanel(this);
 
 		showMainMenu();
-		setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+		addWindowListener(new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent event) {
+				exit();
+			}
+		});
 		setPreferredSize(new Dimension(1200, 800));
 		pack();
 		setLocationRelativeTo(null);
@@ -139,8 +148,18 @@ public class JSettlersFrame extends JFrame {
 	}
 
 	public void exit() {
+		if (exiting) {
+			return;
+		}
+		exiting = true;
+
+		if (areaContainer != null) {
+			areaContainer.disposeAll();
+			areaContainer = null;
+		}
 		soundPlayer.close();
 		abortRedrawTimerIfPresent();
+		dispose();
 		System.exit(0);
 	}
 
