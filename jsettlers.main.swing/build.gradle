@@ -32,6 +32,10 @@ application {
 	mainClass = 'jsettlers.main.swing.SwingManagedJSettlers'
 }
 
+tasks.named('run', JavaExec) {
+	jvmArgs '-Dorg.lwjgl.util.Debug=true'
+}
+
 dependencies {
 	implementation project(':go.graphics')
 	implementation project(':go.graphics.swing')
