@@ -72,11 +72,22 @@ public class BackendSelector extends JComboBox<EBackendType> {
 		EBackendType real_backend = backend;
 
 		if(backend == null || backend == EBackendType.DEFAULT) {
-			// first of all usable and suitable backends sorted for being default
-			real_backend = availableBackends().filter(current_backend -> current_backend.default_for == Platform.get()).sorted().findFirst().orElse(FALLBACK_BACKEND);
+			Platform platform = Platform.get();
+			if(platform == Platform.LINUX && isWaylandSession() && EBackendType.EGL.available(platform)) {
+				real_backend = EBackendType.EGL;
+			} else {
+				// first of all usable and suitable backends sorted for being default
+				real_backend = availableBackends().filter(current_backend -> current_backend.default_for == platform).sorted().findFirst().orElse(FALLBACK_BACKEND);
+			}
 		}
 
 		return real_backend.createContext(container, debug);
+	}
+
+	private static boolean isWaylandSession() {
+		String waylandDisplay = System.getenv("WAYLAND_DISPLAY");
+		return (waylandDisplay != null && !waylandDisplay.isBlank())
+				|| "wayland".equalsIgnoreCase(System.getenv("XDG_SESSION_TYPE"));
 	}
 
 }

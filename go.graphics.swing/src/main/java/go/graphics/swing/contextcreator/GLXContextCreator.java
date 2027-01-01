@@ -96,7 +96,7 @@ public class GLXContextCreator extends JAWTContextCreator {
 
 	@Override
 	public void stop() {
-		GLX.glXDestroyContext(windowConnection, context);
+		if(context != 0) GLX.glXDestroyContext(windowConnection, context);
 	}
 
 	@Override
