@@ -12,6 +12,7 @@ ext {
     androidTargetSdkVersion = 26
 
     lwjglVersion = "3.4.3"
+    log4jVersion = "2.26.1"
 }
 
 buildscript {
@@ -94,9 +95,16 @@ subprojects {
         }
     }
 
+    def addApplicationDependencies = {
+        dependencies {
+            implementation "org.apache.logging.log4j:log4j-core:${log4jVersion}"
+        }
+    }
+
     plugins.withId('java', addGlobalDependencies)
     plugins.withId('java-library', addGlobalDependencies)
     plugins.withId('application', addGlobalDependencies)
+    plugins.withId('application', addApplicationDependencies)
     plugins.withId('com.android.application', addGlobalDependencies)
     plugins.withId('com.android.library', addGlobalDependencies)
 }
