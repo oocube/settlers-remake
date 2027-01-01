@@ -68,8 +68,11 @@ subprojects {
         processTestResources.dependsOn copyTestResources
     }
     plugins.withType(ApplicationPlugin).whenPluginAdded {
+        application {
+            applicationDefaultJvmArgs = ['--enable-native-access=ALL-UNNAMED']
+        }
         startScripts {
-            defaultJvmOpts = ['-Xmx2G']
+            defaultJvmOpts = ['-Xmx2G', '--enable-native-access=ALL-UNNAMED']
             optsEnvironmentVar = "XXXREPLACEXXX"
             def args = '"-Dsettlers.maps=$APP_HOME/maps"'
             doLast {
