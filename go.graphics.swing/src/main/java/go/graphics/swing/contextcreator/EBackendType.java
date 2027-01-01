@@ -29,9 +29,9 @@ public enum EBackendType implements Comparable<EBackendType> {
 
 	DEFAULT(null, "default", null, null, null),
 
-	GLX(GLXContextCreator::new, "glx", null, Platform.LINUX, X11::getLibrary),
+	GLX(GLXContextCreator::new, "glx", Platform.LINUX, Platform.LINUX, X11::getLibrary),
 	EGL(EGLContextCreator::new, "egl", null, null, org.lwjgl.egl.EGL::getFunctionProvider),
-	WGL(WGLContextCreator::new, "wgl", null, Platform.WINDOWS, GDI32::getLibrary),
+	WGL(WGLContextCreator::new, "wgl", Platform.WINDOWS, Platform.WINDOWS, GDI32::getLibrary),
 	JOGL(JOGLContextCreator::new, "jogl", Platform.MACOSX, null, null),
 	VULKAN(VulkanContextCreator::new, "vulkan", null, null, VK::getFunctionProvider),
 
@@ -62,14 +62,14 @@ public enum EBackendType implements Comparable<EBackendType> {
 	}
 
 	public boolean available(Platform platform) {
+		if(this.platform != null && this.platform != platform) return false;
+
 		if(probe_function != null) {
 			try {
 				probe_function.get();
 			} catch (Throwable thrown) {
 				return false;
 			}
-		} else if(this.platform != null){
-			return this.platform == platform;
 		}
 
 		return true;
