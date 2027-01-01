@@ -16,6 +16,7 @@ package jsettlers.main.swing;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -47,17 +48,23 @@ import jsettlers.main.swing.resources.SwingResourceLoader.ResourceSetupException
 import jsettlers.main.swing.resources.SwingResourceProvider;
 import jsettlers.main.swing.settings.SettingsManager;
 import jsettlers.network.client.OfflineNetworkConnector;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * @author codingberlin
  * @author Andreas Eberle
  */
 public class SwingManagedJSettlers {
+        private static final Logger log = LogManager.getLogger();
+
 	static {
 		CommonConstants.USE_SAVEGAME_COMPRESSION = true;
 	}
 
 	public static void main(String[] args) throws IOException, MapLoadException, JSettlersLookAndFeelExecption {
+                log.debug("main({})", Arrays.toString(args));
+
   		// removes screen flickering
 		System.setProperty("sun.awt.noerasebackground", "true");
 
@@ -68,6 +75,8 @@ public class SwingManagedJSettlers {
 	}
 
 	public static void setupResources(boolean interactive, String... args) throws IOException {
+                log.debug("setupResources({}, {})", interactive, args);
+
 		ResourceManager.setProvider(new SwingResourceProvider());
 		SettingsManager.setup(args);
 
@@ -76,6 +85,8 @@ public class SwingManagedJSettlers {
 	}
 
 	private static void loadCommandLineSettings() {
+                log.debug("loadCommandLineSettings()");
+
 		CommonConstants.CONTROL_ALL = SettingsManager.getInstance().isControllAll();
 		CommonConstants.ACTIVATE_ALL_PLAYERS = SettingsManager.getInstance().isActivateAllPlayers();
 		CommonConstants.ENABLE_CONSOLE_LOGGING = SettingsManager.getInstance().useConsoleOutput();
@@ -89,6 +100,8 @@ public class SwingManagedJSettlers {
 	 * If the parameter is not given, the defaultConfigFile is used.
 	 */
 	private static void setupResourceManagers(boolean interactive) {
+                log.debug("setupResourceManagers({})", interactive);
+                
 		boolean wasSuccessful = false;
 		boolean firstRun = true;
 		while (!wasSuccessful) {
@@ -108,7 +121,9 @@ public class SwingManagedJSettlers {
 	}
 
 	private static void askUserToSetResources(boolean firstRun) {
-		if (!firstRun) {
+                log.debug("askUserToSetResources({})", firstRun);
+
+                if (!firstRun) {
 			JOptionPane.showMessageDialog(null, Labels.getString("settlers-folder-still-invalid"));
 		}
 
@@ -125,6 +140,8 @@ public class SwingManagedJSettlers {
 	}
 
 	private static void handleStartOptions(JSettlersFrame settlersFrame) throws MapLoadException {
+                log.debug("askUserToSetResources({})", settlersFrame);
+
 		long randomSeed = SettingsManager.getInstance().getRandom().orElse(0L);
 
 		ReplayUtils.ReplayFile loadableReplayFile = SettingsManager.getInstance().getReplayFile().map(loadableReplayFileString -> {
@@ -174,11 +191,15 @@ public class SwingManagedJSettlers {
 	}
 
 	public static IMapInterfaceConnector showJSettlers(IStartedGame startedGame) throws JSettlersLookAndFeelExecption {
-		JSettlersFrame jSettlersFrame = createJSettlersFrame();
+                log.debug("showJSettlers({})", startedGame);
+
+                JSettlersFrame jSettlersFrame = createJSettlersFrame();
 		return jSettlersFrame.showStartedGame(startedGame);
 	}
 
 	private static JSettlersFrame createJSettlersFrame() throws JSettlersLookAndFeelExecption {
+                log.debug("createJSettlersFrame()");
+
 		JSettlersLookAndFeel.install();
 		return new JSettlersFrame();
 	}

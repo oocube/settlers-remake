@@ -30,6 +30,7 @@ gen
 save
 logs
 /replayForSavegame.log
+hs_err_*.log
 
 out/
 
