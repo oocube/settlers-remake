@@ -16,6 +16,7 @@ package jsettlers.main;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintStream;
@@ -386,7 +387,10 @@ public class JSettlersGame {
 
 			OutputStream logStream;
 			OutputStream errStream;
-			OutputStream logFileStream = ResourceManager.writeUserFile(getLogFile(mapcreator, "_out.log"));
+			String logFilename = getLogFile(mapcreator, "_out.log");
+			OutputStream logFileStream = ResourceManager.writeUserFile(logFilename);
+			File logFile = ResourceManager.getUserFile(logFilename).getAbsoluteFile();
+			System.out.println("Redirecting game output to: " + logFile.getAbsolutePath());
 			if(CommonConstants.ENABLE_CONSOLE_LOGGING) {
 				logStream = new MultiplexingOutputStream(System.out, logFileStream);
 				errStream = new MultiplexingOutputStream(System.err, logFileStream);

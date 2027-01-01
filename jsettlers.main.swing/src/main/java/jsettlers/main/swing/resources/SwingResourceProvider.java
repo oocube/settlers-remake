@@ -71,9 +71,14 @@ public class SwingResourceProvider implements IResourceProvider {
 
 	@Override
 	public OutputStream writeUserFile(String name) throws IOException {
-		File file = new File("." + File.separator + name);
+		File file = getUserFile(name);
 		file.getParentFile().mkdirs();
 		return new FileOutputStream(file);
+	}
+
+	@Override
+	public File getUserFile(String name) {
+		return new File("." + File.separator + name);
 	}
 
 	@Override

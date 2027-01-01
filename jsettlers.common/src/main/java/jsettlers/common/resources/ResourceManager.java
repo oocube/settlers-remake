@@ -53,6 +53,11 @@ public class ResourceManager {
         return provider.writeUserFile(filename);
     }
 
+    public static File getUserFile(String filename) throws IOException {
+        ensureResourceProviderSet();
+        return provider.getUserFile(filename);
+    }
+
     private static void ensureResourceProviderSet() throws IOException {
         if (provider == null) {
             throw new IOException("No resource provider set.");

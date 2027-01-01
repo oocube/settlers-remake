@@ -62,6 +62,15 @@ public interface IResourceProvider {
 	 */
 	OutputStream writeUserFile(String name) throws IOException;
 
+	/**
+	 * Gets the file where a user-visible file with the given name will be written.
+	 *
+	 * @param name
+	 *            The name of the file. With directory, separated by "/"
+	 * @return The file that {@link #writeUserFile(String)} writes to
+	 */
+	File getUserFile(String name);
+
 
 	/**
 	 * Gets a directory to store settings and other stuff.

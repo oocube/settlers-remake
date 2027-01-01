@@ -61,7 +61,7 @@ public class AndroidResourceProvider implements IResourceProvider {
 
 	@Override
 	public OutputStream writeConfigurationFile(String name) throws IOException {
-		File outFile = new File(resourcesDirectory.getAbsolutePath() + "/" + name);
+		File outFile = getUserFile(name);
 		System.err.println("Writing to: " + outFile.getAbsolutePath());
 		outFile.getParentFile().mkdirs();
 		return new FileOutputStream(outFile);
@@ -70,6 +70,11 @@ public class AndroidResourceProvider implements IResourceProvider {
 	@Override
 	public OutputStream writeUserFile(String name) throws IOException {
 		return writeConfigurationFile(name); // TODO write to a file the user can access for sending us logs
+	}
+
+	@Override
+	public File getUserFile(String name) {
+		return new File(resourcesDirectory, name);
 	}
 
 	@Override
