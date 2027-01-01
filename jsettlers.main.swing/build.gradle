@@ -33,7 +33,7 @@ application {
 }
 
 tasks.named('run', JavaExec) {
-	jvmArgs '-Dorg.lwjgl.util.Debug=true'
+	jvmArgs '-Dorg.lwjgl.util.Debug=true', '--enable-native-access=ALL-UNNAMED'
 }
 
 dependencies {
