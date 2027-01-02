@@ -1160,7 +1160,7 @@ public class Background implements IGraphicsBackgroundListener {
 			if(endX >= bufferWidth) endX = bufferWidth;
 
 			int y = screenArea.getLineY(i);
-			if(y < 0 || y > bufferHeight) continue;
+			if(y < 0 || y >= bufferHeight) continue;
 
 			backgroundHandle.regions[i*2] = (bufferWidth * y + startX) * 2 * 3;
 			backgroundHandle.regions[i*2+1] = (endX-startX)* 2 * 3;
