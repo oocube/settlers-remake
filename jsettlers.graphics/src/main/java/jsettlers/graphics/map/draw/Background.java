@@ -1331,12 +1331,15 @@ public class Background implements IGraphicsBackgroundListener {
 		byte visibleStatus = context.getVisibleStatus(x, y);
 
 		float color = 0;
-		if (x > 0 && x < mapWidth - 2 && y > 0 && y < mapHeight - 2 && (visibleStatus > 0 || !fowEnabled)) {
-			int dHeight = context.getHeight(x, y-1) - height;
+		if (visibleStatus > 0 || !fowEnabled) {
+			color = 0.875f;
+			if (x > 0 && x < mapWidth - 2 && y > 0 && y < mapHeight - 2) {
+				int dHeight = context.getHeight(x, y-1) - height;
 
-			color = 0.875f + dHeight * .125f;
-			if (color < 0.4f) {
-				color = 0.4f;
+				color = 0.875f + dHeight * .125f;
+				if (color < 0.4f) {
+					color = 0.4f;
+				}
 			}
 			if(fowEnabled) color *= visibleStatus / (float)CommonConstants.FOG_OF_WAR_VISIBLE;
 		}
