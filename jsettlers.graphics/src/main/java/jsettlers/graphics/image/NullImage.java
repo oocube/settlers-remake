@@ -30,10 +30,12 @@ import jsettlers.graphics.image.reader.ImageMetadata;
  * @author Michael Zangl
  */
 public final class NullImage extends SingleImage {
-	private static final float NULL_IMAGE_ALPHA = 0.5f;
 	private static final int[] NULL_DATA = new int[] { 0 };
-	private static final int HALFSIZE = 3;
 	private static final ImageMetadata NULL_IMAGE_METADATA = new ImageMetadata();
+	private static final Color HOUSE_COLOR = new Color(0.65f, 0.65f, 0.65f, 1);
+	private static final Color ROOF_COLOR = new Color(0.42f, 0.42f, 0.42f, 1);
+	private static final Color DETAIL_COLOR = new Color(0.25f, 0.25f, 0.25f, 1);
+	private static final Color WINDOW_COLOR = new Color(0.88f, 0.88f, 0.88f, 1);
 
 	static {
 		NULL_IMAGE_METADATA.width = 1;
@@ -62,25 +64,54 @@ public final class NullImage extends SingleImage {
 	}
 
 
-	private static UnifiedDrawHandle nullGeometry = null;
+	private static UnifiedDrawHandle houseGeometry;
+	private static UnifiedDrawHandle roofGeometry;
+	private static UnifiedDrawHandle doorGeometry;
+	private static UnifiedDrawHandle windowGeometry;
 
-	private static final float[] nullData = new float[] {
-			-HALFSIZE,
-			-HALFSIZE,
-			+HALFSIZE,
-			-HALFSIZE,
-			+HALFSIZE,
-			+HALFSIZE,
-			-HALFSIZE,
-			+HALFSIZE,
+	private static final float[] houseData = new float[] {
+			-2.4f, -2.5f,
+			2.4f, -2.5f,
+			2.4f, 0,
+			-2.4f, 0
+	};
+	private static final float[] roofData = new float[] {
+			-3, 0,
+			0, 3,
+			3, 0
+	};
+	private static final float[] doorData = new float[] {
+			-0.55f, -2.5f,
+			0.55f, -2.5f,
+			0.55f, -0.75f,
+			-0.55f, -0.75f
+	};
+	private static final float[] windowData = new float[] {
+			-1.7f, -0.4f,
+			-0.8f, -0.4f,
+			-0.8f, -1.3f,
+			-1.7f, -1.3f
 	};
 
 	@Override
 	public void drawOnlyImageAt(GLDrawContext gl, float x, float y, float z, Color torsoColor, float fow) {
-		if(nullGeometry == null || !nullGeometry.isValid()) nullGeometry = gl.createUnifiedDrawCall(4,  "placeholder/null", null, null, nullData);
+		if (houseGeometry == null || !houseGeometry.isValid()) {
+			houseGeometry = gl.createUnifiedDrawCall(4, "placeholder/house", null, null, houseData);
+		}
+		if (roofGeometry == null || !roofGeometry.isValid()) {
+			roofGeometry = gl.createUnifiedDrawCall(3, "placeholder/house-roof", null, null, roofData);
+		}
+		if (doorGeometry == null || !doorGeometry.isValid()) {
+			doorGeometry = gl.createUnifiedDrawCall(4, "placeholder/house-door", null, null, doorData);
+		}
+		if (windowGeometry == null || !windowGeometry.isValid()) {
+			windowGeometry = gl.createUnifiedDrawCall(4, "placeholder/house-window", null, null, windowData);
+		}
 
-		nullGeometry.drawSimple(EPrimitiveType.Quad, x, y, z, 1, 1, null, NULL_IMAGE_ALPHA);
-		nullGeometry.drawSimple(EPrimitiveType.LineLoop, x, y, z, 1, 1, Color.RED, 1);
+		houseGeometry.drawSimple(EPrimitiveType.Quad, x, y, z, 1, 1, HOUSE_COLOR, 1);
+		roofGeometry.drawSimple(EPrimitiveType.Triangle, x, y, z, 1, 1, ROOF_COLOR, 1);
+		doorGeometry.drawSimple(EPrimitiveType.Quad, x, y, z, 1, 1, DETAIL_COLOR, 1);
+		windowGeometry.drawSimple(EPrimitiveType.Quad, x, y, z, 1, 1, WINDOW_COLOR, 1);
 	}
 
 	private static SingleImage guiinstance;
