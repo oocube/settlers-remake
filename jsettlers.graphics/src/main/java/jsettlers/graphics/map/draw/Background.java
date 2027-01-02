@@ -1191,33 +1191,22 @@ public class Background implements IGraphicsBackgroundListener {
 		fowEnabled = hasdgp && dgp.isFoWEnabled();
 
 		try {
-			int height = screen.getHeight();
 			int width = screen.getWidth();
-			int miny = screen.getMinY();
+			int screenMinY = screen.getMinY();
+			int miny = Math.max(screenMinY, 0);
 			int minx = screen.getMinX();
-			int maxy = miny + height;
-
-			if (maxy > bufferHeight) maxy = bufferHeight;
-			if (miny < 0) miny = 0;
-			int linestart = minx - (miny / 2);
+			int maxy = Math.min(screenMinY + screen.getHeight(), bufferHeight);
 
 			if(context.getGl() instanceof VkDrawContext) {
 				vertexCache.clearCache();
 			} else {
 				for (int y = miny; y < maxy; y++) {
-					int lineStartX = linestart + (y / 2);
-
-					int linewidth = (width + lineStartX);
-					if (linewidth >= bufferWidth) {
-						linewidth = bufferWidth;
+					int lineStartX = minx + (y - screenMinY) / 2;
+					int startX = Math.max(lineStartX, 0);
+					int endX = Math.min(lineStartX + width, bufferWidth);
+					if (startX < endX) {
+						vertexCache.clearCacheRegion(y, startX, endX);
 					}
-
-					int linex = lineStartX;
-					if (linex < 0) {
-						linex = 0;
-					}
-
-					vertexCache.clearCacheRegion(y, linex, linewidth);
 				}
 			}
 		} catch (IllegalBufferException e) {
