@@ -545,7 +545,7 @@ public final class FogOfWar implements Serializable {
 		public final CachedViewCircle[] cachedCircles = new CachedViewCircle[MAX_VIEW_DISTANCE];
 
 		/**
-		 * Draws a circle to the buffer line. Each point is only brightened and onlydrawn if its x coordinate is in [0, mapWidth - 1] and its computed y coordinate is bigger than 0.
+		 * Draws a circle to the buffer line. Each point is only brightened and drawn if its coordinates are within the map.
 		 */
 		final void drawCircleToBuffer(ShortPoint2D at, int viewDistance, int state, Object reference) {
 			CachedViewCircle circle = getCachedCircle(viewDistance);
@@ -558,7 +558,7 @@ public final class FogOfWar implements Serializable {
 				final int x = iterator.getCurrX();
 				final int y = iterator.getCurrY();
 
-				if (x >= 0 && x < width && y > 0 && y < height) {
+				if (x >= 0 && x < width && y >= 0 && y < height) {
 					byte tmpIndex = iterator.getRefIndex();
 
 					if((state&CIRCLE_ADD) > 0) {
