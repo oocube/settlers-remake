@@ -73,7 +73,11 @@ public class GOSwingEventConverter extends AbstractEventConverter
 	public GOSwingEventConverter(Component component, GOEventHandlerProvider provider) {
 		super(provider);
 		this.scaleFactor = () -> {
-			AffineTransform trans = component.getGraphicsConfiguration().getDefaultTransform();
+			GraphicsConfiguration graphicsConfiguration = component.getGraphicsConfiguration();
+			if (graphicsConfiguration == null) {
+				return 1.0;
+			}
+			AffineTransform trans = graphicsConfiguration.getDefaultTransform();
 			return (trans != null) ? trans.getScaleX() : 1.0;
 		};
 
